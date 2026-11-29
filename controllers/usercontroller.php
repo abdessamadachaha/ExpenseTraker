@@ -71,7 +71,7 @@
                     session_regenerate_id(true);
                     $_SESSION['user_id'] = $user->id;
 
-                    header("Location: /expensetraker/dashboard");
+                    header("Location: /expensetraker/");
                     exit;
                 } else {
                     $response['success'] = false;
@@ -83,10 +83,6 @@
         }
 
         public function dashboard(): void {
-            if (!isset($_SESSION['user_id'])) {
-                header("Location: /expensetraker/login");
-                exit;
-            }
             $userId = (int) $_SESSION['user_id'];
             $user = $this->usermodel->findById($userId);
 
